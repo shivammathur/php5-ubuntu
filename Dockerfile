@@ -54,6 +54,8 @@ COPY backport-input/source.tar.gz /tmp/php-build/packages/backport-source.tar.gz
 
 FROM build-deps AS build-prepare
 ARG PHP_VERSION
+ARG PHP_BUILD_REF
+ENV PHP_BUILD_REF=$PHP_BUILD_REF
 ENV PHP_VERSION $PHP_VERSION
 COPY --from=fetch-php /tmp/php-build/packages/backport-source.tar.gz /tmp/php-build/packages/backport-source.tar.gz
 ENV PHP_BACKPORT_SOURCE_ARCHIVE=/tmp/php-build/packages/backport-source.tar.gz

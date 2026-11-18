@@ -15,6 +15,7 @@ base=ubuntu:trusty
 [[ "$EXPECTED_ARCHITECTURE" = arm64 ]] && base=arm64v8/ubuntu:trusty
 # Build the selected native architecture from the verified branch source.
 docker build --no-cache --progress=plain --build-arg "UBUNTU_VERSION=$base" --build-arg "PHP_VERSION=$PHP_VERSION" \
+  --build-arg "PHP_BUILD_REF=${PHP_BUILD_REF:-}" \
   --build-arg "PHP_BACKPORT_SOURCE_SHA256=$SOURCE_SHA256" -t "$image" .
 docker run --name "$container" "$image" bash -eu -c '
   p=/usr/local/php/$PHP_VERSION
