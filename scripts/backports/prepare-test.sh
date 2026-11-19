@@ -32,5 +32,5 @@ print("\n".join(sorted(required)))
 PYTHON
 )
 [[ ${#dependencies[@]} -gt 0 ]]
-sudo apt-get update -qq
-sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${dependencies[@]}"
+sudo bash "$(dirname "$0")/../apt-retry.sh" update -qq
+sudo env DEBIAN_FRONTEND=noninteractive bash "$(dirname "$0")/../apt-retry.sh" install -y "${dependencies[@]}"
