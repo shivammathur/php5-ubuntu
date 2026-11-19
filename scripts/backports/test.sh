@@ -32,7 +32,10 @@ phpize --version
 php-cgi -v
 php-fpm -v
 pecl -V
-sudo service "php$PHP_VERSION-fpm" status
+fpm_pid=$(sudo cat "/run/php/php$PHP_VERSION-fpm.pid")
+[[ "$fpm_pid" =~ ^[0-9]+$ ]]
+sudo kill -0 "$fpm_pid"
+sudo cmp --silent "/proc/$fpm_pid/exe" "/usr/local/php/$PHP_VERSION/sbin/php-fpm"
 "$phpbin" "$here/smoke.php"
 # Exercise all server SAPIs through the same installed switch helper.
 sudo rm -f /var/www/html/index.html
