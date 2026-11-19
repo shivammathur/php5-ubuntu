@@ -7,6 +7,8 @@ command -v zstd >/dev/null || sudo apt-get install -y zstd
 mkdir -p "$BUILD_REPOSITORY/backport-input"
 cp "$SOURCE_ARCHIVE" "$BUILD_REPOSITORY/backport-input/source.tar.gz"
 cp -R "$PHP_EXTENSION_SOURCE_DIR" "$BUILD_REPOSITORY/backport-input/extensions"
+bash "$here/download-inputs.sh" "$BUILD_REPOSITORY/backport-input/downloads"
+cp "$here/downloads.json" "$REPORT_DIR/build-downloads.json"
 cd "$BUILD_REPOSITORY"
 image="php5-backports-${PHP_VERSION//./}-${EXPECTED_ARCHITECTURE}"
 container="$image-copy"

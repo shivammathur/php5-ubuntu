@@ -34,6 +34,7 @@ RUN set -x \
 # Build: dependencies
 FROM deps AS build-deps-prepare
 COPY scripts/build-deps.sh /
+COPY backport-input/downloads/ /backport-downloads/
 
 FROM build-deps-prepare AS build-bison
 RUN bash -xeu /build-deps.sh bison /build
@@ -43,7 +44,7 @@ FROM build-deps-prepare AS build-openssl
 RUN bash -xeu /build-deps.sh openssl /build
 
 # Merge layers
-FROM deps AS build-deps
+FROM build-deps-prepare AS build-deps
 COPY --from=build-bison /build /
 COPY --from=build-icu /build /
 COPY --from=build-openssl /build /

@@ -10,20 +10,20 @@ install_pkg() {
 }
 
 add_icu() {
-  curl -o /tmp/icu.tgz -sL https://github.com/unicode-org/icu/releases/download/release-52-2/icu4c-52_2-src.tgz
+  cp /backport-downloads/icu.tgz /tmp/icu.tgz
   tar -xzf /tmp/icu.tgz -C /tmp
   install_pkg /tmp/icu/source
 }
 
 add_bison() {
-  curl -o /tmp/bison.tar.gz -sL https://ftp.gnu.org/gnu/bison/bison-2.6.4.tar.gz
+  cp /backport-downloads/bison.tar.gz /tmp/bison.tar.gz
   echo "de2d15dfdcfc24405464cb95acc9d5ef31fb2e5be4aca6a530ec59bb57c30e5d  /tmp/bison.tar.gz" | sha256sum -c -
   tar -xzf /tmp/bison.tar.gz -C /tmp
   install_pkg /tmp/bison-2.6.4
 }
 
 add_openssl() {
-  curl -o /tmp/openssl.tar.gz -sL https://www.openssl.org/source/openssl-1.0.2u.tar.gz
+  cp /backport-downloads/openssl.tar.gz /tmp/openssl.tar.gz
   tar -xzf /tmp/openssl.tar.gz -C /tmp
   (
     cd /tmp/openssl-1.0.2u || exit 1

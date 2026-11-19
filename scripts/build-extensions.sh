@@ -37,13 +37,13 @@ build_lib() {
 }
 
 add_librabbitmq() {
-  curl -o /tmp/rabbitmq.tar.gz -sL https://github.com/alanxz/rabbitmq-c/releases/download/v"$LIBRABBITMQ_VERSION"/rabbitmq-c-"$LIBRABBITMQ_VERSION".tar.gz
+  cp /backport-downloads/rabbitmq.tar.gz /tmp/rabbitmq.tar.gz
   tar -xzf /tmp/rabbitmq.tar.gz -C /tmp
   build_lib librabbitmq /tmp/rabbitmq-c-"$LIBRABBITMQ_VERSION"
 }
 
 add_libmemcached() {
-  curl -o /tmp/memcached.tar.gz -sL https://launchpad.net/libmemcached/1.0/"$LIBMEMCACHED_VERSION"/+download/libmemcached-"$LIBMEMCACHED_VERSION".tar.gz
+  cp /backport-downloads/memcached.tar.gz /tmp/memcached.tar.gz
   tar -xzf /tmp/memcached.tar.gz -C /tmp
   build_lib libmemcached /tmp/libmemcached-"$LIBMEMCACHED_VERSION"
 }

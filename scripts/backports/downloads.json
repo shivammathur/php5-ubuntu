@@ -1,0 +1,62 @@
+[
+  {
+    "name": "xdebug-2.2.7.tgz",
+    "origin": "https://xdebug.org/files/xdebug-2.2.7.tgz",
+    "sha256": "4fce7fc794ccbb1dd0b961191cd0323516e216502fe7209b03711fc621642245"
+  },
+  {
+    "name": "xdebug-2.3.3.tgz",
+    "origin": "https://xdebug.org/files/xdebug-2.3.3.tgz",
+    "sha256": "b27bd09b23136d242dbc94f4503c98f012a521d5597002c9d463a63c6b0cdfe3"
+  },
+  {
+    "name": "xdebug-2.5.5.tgz",
+    "origin": "https://xdebug.org/files/xdebug-2.5.5.tgz",
+    "sha256": "72108bf2bc514ee7198e10466a0fedcac3df9bbc5bd26ce2ec2dafab990bf1a4"
+  },
+  {
+    "name": "icu.tgz",
+    "origin": "https://github.com/unicode-org/icu/releases/download/release-52-2/icu4c-52_2-src.tgz",
+    "sha256": "16f92112105e6170cbfa834d5767a4a7a5a028c0cecf5f3ebd7f4dc46256ea84"
+  },
+  {
+    "name": "bison.tar.gz",
+    "origin": "https://ftp.gnu.org/gnu/bison/bison-2.6.4.tar.gz",
+    "sha256": "de2d15dfdcfc24405464cb95acc9d5ef31fb2e5be4aca6a530ec59bb57c30e5d"
+  },
+  {
+    "name": "openssl.tar.gz",
+    "origin": "https://www.openssl.org/source/openssl-1.0.2u.tar.gz",
+    "sha256": "ecd0c6ffb493dd06707d38b14bb4d8c2288bb7033735606569d8f90f89669d16"
+  },
+  {
+    "name": "rabbitmq.tar.gz",
+    "origin": "https://github.com/alanxz/rabbitmq-c/releases/download/v0.8.0/rabbitmq-c-0.8.0.tar.gz",
+    "sha256": "277acd9f624a03a0918d3ba517b9b2950718821844b29d7115e12a716c9d1a07"
+  },
+  {
+    "name": "memcached.tar.gz",
+    "origin": "https://launchpad.net/libmemcached/1.0/1.0.18/+download/libmemcached-1.0.18.tar.gz",
+    "sha256": "e22c0bb032fde08f53de9ffbc5a128233041d9f33b5de022c0978a2149885f82"
+  },
+  {
+    "name": "cacert.pem",
+    "origin": "https://curl.se/ca/cacert.pem",
+    "sha256": "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
+  },
+  {
+    "name": "go-pear-5.3.phar",
+    "origin": "https://raw.githubusercontent.com/pear/pearweb_phars/v1.9.7/go-pear.phar",
+    "sha256": "58b405b3263c4c518efa0150794180a8a88f15258ee69f293b0c95ca446b8186"
+  },
+  {
+    "name": "go-pear-modern.phar",
+    "origin": "https://raw.githubusercontent.com/pear/pearweb_phars/72aa5f771f56aaf826641b21159453f993e44450/go-pear.phar",
+    "sha256": "a58fbbefa22ba9b4883ab1dfca4745447e1759f3a587dd41df1b91d931e6df73"
+  },
+  {
+    "name": "pear-channel.xml",
+    "origin": "https://pear.php.net/channel.xml",
+    "sha256": "7f21f5a755f3d013ca40e79aaa3a94aa7c5ced97cee85a678221c63d804f6322"
+  }
+]
