@@ -12,6 +12,7 @@ tar -I zstd -xf "$PACKAGE_DIR/php-$PHP_VERSION$suffix.tar.zst" -C /tmp
 mkdir "$BACKPORT_TASK_DIR/raw"
 tar -I zstd -xf "$PACKAGE_DIR/php-$PHP_VERSION-build$suffix.tar.zst" -C "$BACKPORT_TASK_DIR/raw"
 bash "$here/check-runtime.sh" "$BACKPORT_TASK_DIR/raw/$PHP_VERSION" "$EXPECTED_ARCHITECTURE" > "$REPORT_DIR/runtime-inspection.json"
+bash "$here/prepare-test.sh" "/tmp/php-$PHP_VERSION"
 cd "/tmp/php-$PHP_VERSION"
 chmod a+x ./*.sh
 ./install-php.sh
