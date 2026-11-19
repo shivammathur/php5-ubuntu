@@ -5,7 +5,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 [[ "$(uname -m)" = "$EXPECTED_ARCHITECTURE" || ( "$(uname -m)" = aarch64 && "$EXPECTED_ARCHITECTURE" = arm64 ) ]]
 command -v zstd >/dev/null || sudo apt-get install -y zstd
 mkdir -p "$BUILD_REPOSITORY/backport-input"
-cp "$SOURCE_ARCHIVE" "$BUILD_REPOSITORY/backport-input/source.tar.gz"
+cp "$SOURCE_ARCHIVE" "$BUILD_REPOSITORY/backport-input/source.archive"
 cp -R "$PHP_EXTENSION_SOURCE_DIR" "$BUILD_REPOSITORY/backport-input/extensions"
 bash "$here/download-inputs.sh" "$BUILD_REPOSITORY/backport-input/downloads"
 cp "$here/downloads.json" "$REPORT_DIR/build-downloads.json"

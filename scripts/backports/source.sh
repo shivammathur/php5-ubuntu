@@ -5,6 +5,6 @@ install_package_from_backports() {
   printf '%s  %s\n' "${PHP_BACKPORT_SOURCE_SHA256:?}" "${PHP_BACKPORT_SOURCE_ARCHIVE:?}" | sha256sum --check -
   rm -rf "$source_path"
   mkdir -p "$source_path"
-  tar -xzf "$PHP_BACKPORT_SOURCE_ARCHIVE" --strip-components=1 -C "$source_path"
+  tar -xf "$PHP_BACKPORT_SOURCE_ARCHIVE" --strip-components=1 -C "$source_path"
   (cd "$source_path" && build_package)
 }

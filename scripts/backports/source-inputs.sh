@@ -8,7 +8,7 @@ config="$here/sources.json"
 
 archive_root() {
   local archive=$1 commit=$2 listing roots root
-  listing=$(tar -tzf "$archive")
+  listing=$(tar -tf "$archive")
   [[ -n "$listing" ]] || fail "Empty source archive"
   if ! printf '%s\n' "$listing" | awk '
     /^\// { exit 1 }
@@ -30,18 +30,31 @@ resolve() {
   jq '{repository, sources: {}, extensions}' "$config" > "$destination/manifest.json"
   for minor in $(jq -r '.versions | keys[]' "$config"); do
     spec=$(jq -ec --arg minor "$minor" '.versions[$minor]' "$config")
-    ref="refs/heads/$(jq -r .branch <<< "$spec")"
-    result=$(git ls-remote --exit-code "https://github.com/$repository.git" "$ref")
-    [[ "$result" != *$'\n'* ]] || fail "Ambiguous branch: $ref"
-    IFS=$'\t' read -r commit actual_ref <<< "$result"
-    [[ "$commit" =~ ^[0-9a-f]{40}$ && "$actual_ref" = "$ref" ]] || fail "Invalid branch: $ref"
-    url="https://codeload.github.com/$repository/tar.gz/$commit"
-    archive="$destination/php-$minor.tar.gz"
-    download "$url" "$archive"
+    if [[ "$(jq -r '.url // empty' <<< "$spec")" != "" ]]; then
+      commit=$(jq -er .commit <<< "$spec")
+      [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || fail "Invalid source revision"
+      url=$(jq -er .url <<< "$spec")
+      name=$(jq -er .archive <<< "$spec")
+      [[ "$name" != */* && "$name" != . && "$name" != .. ]] || fail "Invalid archive name"
+      archive="$destination/$name"
+      download "$url" "$archive" "$(jq -er .sha256 <<< "$spec")"
+      root=$(archive_root "$archive" "$(jq -er .root <<< "$spec")")
+      [[ "$root" = "$(jq -er .root <<< "$spec")" ]] || fail "Source root mismatch"
+    else
+      ref="refs/heads/$(jq -r .branch <<< "$spec")"
+      result=$(git ls-remote --exit-code "https://github.com/$repository.git" "$ref")
+      [[ "$result" != *$'\n'* ]] || fail "Ambiguous branch: $ref"
+      IFS=$'\t' read -r commit actual_ref <<< "$result"
+      [[ "$commit" =~ ^[0-9a-f]{40}$ && "$actual_ref" = "$ref" ]] || fail "Invalid branch: $ref"
+      url="https://codeload.github.com/$repository/tar.gz/$commit"
+      name="php-$minor.tar.gz"
+      archive="$destination/$name"
+      download "$url" "$archive"
+      root=$(archive_root "$archive" "$commit")
+    fi
     hash=$(sha256 "$archive")
-    root=$(archive_root "$archive" "$commit")
     jq --arg minor "$minor" --argjson spec "$spec" --arg commit "$commit" --arg url "$url" \
-      --arg sha "$hash" --arg archive "php-$minor.tar.gz" --arg root "$root" \
+      --arg sha "$hash" --arg archive "$name" --arg root "$root" \
       '.sources[$minor] = ($spec + {commit: $commit, url: $url, sha256: $sha, archive: $archive, root: $root})' \
       "$destination/manifest.json" > "$destination/manifest.tmp"
     mv "$destination/manifest.tmp" "$destination/manifest.json"
@@ -60,7 +73,7 @@ write_env() {
 }
 
 activate() {
-  local directory=$1 minor=$2 manifest source repository commit archive item name expected root
+  local directory=$1 minor=$2 manifest source repository commit archive item name expected root expected_url
   directory=$(cd "$directory" && pwd)
   manifest="$directory/manifest.json"
   repository=$(jq -er .repository "$config")
@@ -73,10 +86,14 @@ activate() {
   source=$(jq -ec --arg minor "$minor" '.sources[$minor]' "$manifest")
   commit=$(jq -er .commit <<< "$source")
   [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || fail "Invalid source revision"
-  [[ "$(jq -r .url <<< "$source")" = "https://codeload.github.com/$repository/tar.gz/$commit" ]] || fail "Unexpected source URL"
-  archive="$directory/php-$minor.tar.gz"
+  expected_url=$(jq -r --arg minor "$minor" '.versions[$minor].url // empty' "$config")
+  expected_url=${expected_url:-https://codeload.github.com/$repository/tar.gz/$commit}
+  [[ "$(jq -r .url <<< "$source")" = "$expected_url" ]] || fail "Unexpected source URL"
+  name=$(jq -er .archive <<< "$source")
+  [[ "$name" != */* && "$name" != . && "$name" != .. ]] || fail "Invalid archive name"
+  archive="$directory/$name"
   verify_sha256 "$archive" "$(jq -r .sha256 <<< "$source")"
-  root=$(archive_root "$archive" "$commit")
+  root=$(archive_root "$archive" "$(jq -er .root <<< "$source")")
   [[ "$(jq -r .root <<< "$source")" = "$root" ]] || fail "Source root mismatch"
   while IFS= read -r item; do
     name=$(jq -r .name <<< "$item"); expected=$(jq -r .sha256 <<< "$item")
